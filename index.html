@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TaskFlow Corporate — Gestão de Tarefas em Rede Local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C0B;
+  --bg2:#131310;
+  --surf:#1A1A16;
+  --surf2:#222220;
+  --bdr:rgba(255,255,255,.07);
+  --bdr2:rgba(255,255,255,.13);
+  --tx:#F0EDE4;
+  --tx2:#9E9B90;
+  --tx3:#5A5850;
+  --acc:#C8F04E;
+  --acc2:#A8D435;
+  --acc-dim:rgba(200,240,78,.12);
+  --red:#E05C5C;
+  --blu:#5B9AE8;
+  --grn:#4DAF78;
+  --r:10px;
+  --r2:16px;
+  --r3:24px;
+  --max:1120px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--tx);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.15}
+code,pre{font-family:'JetBrains Mono',monospace}
+
+/* ── Layout ── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+section{padding:100px 0}
+
+/* ── Nav ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);
+  background:rgba(12,12,11,.8);
+}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;padding:0 32px;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-box{
+  width:30px;height:30px;background:var(--acc);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-logo-box span{font-size:11px;font-weight:700;color:#0C0C0B;font-family:'DM Sans',sans-serif;letter-spacing:-.5px}
+.nav-brand{font-size:15px;font-weight:600;color:var(--tx)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:14px;color:var(--tx2);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--tx)}
+.nav-cta{
+  background:var(--acc);color:#0C0C0B;border:none;
+  padding:8px 20px;border-radius:var(--r);
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  text-decoration:none;transition:background .15s;
+}
+.nav-cta:hover{background:var(--acc2)}
+
+/* ── Hero ── */
+#hero{
+  padding:180px 0 120px;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,240,78,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,240,78,.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+.hero-glow{
+  position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+  width:800px;height:400px;
+  background:radial-gradient(ellipse, rgba(200,240,78,.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--acc-dim);border:1px solid rgba(200,240,78,.25);
+  padding:6px 16px;border-radius:40px;margin-bottom:32px;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-badge span{font-size:12px;font-weight:500;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+.hero-title{font-size:clamp(48px,7vw,88px);color:var(--tx);margin-bottom:8px}
+.hero-title em{color:var(--acc);font-style:italic}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--tx2);max-width:560px;margin:0 auto 48px;line-height:1.7;font-weight:300}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--acc);color:#0C0C0B;border:none;
+  padding:14px 32px;border-radius:var(--r);
+  font-size:15px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;text-decoration:none;
+  transition:all .15s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--acc2);transform:translateY(-1px)}
+.btn-secondary{
+  background:transparent;color:var(--tx2);
+  border:1px solid var(--bdr2);
+  padding:14px 32px;border-radius:var(--r);
+  font-size:15px;font-weight:400;cursor:pointer;
+  font-family:'DM Sans',sans-serif;text-decoration:none;
+  transition:all .15s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-secondary:hover{border-color:rgba(255,255,255,.3);color:var(--tx)}
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;gap:48px;
+  margin-top:80px;padding-top:48px;border-top:1px solid var(--bdr);
+  flex-wrap:wrap;
+}
+.stat-item{text-align:center}
+.stat-num{font-size:36px;font-family:'DM Serif Display',serif;color:var(--tx);line-height:1}
+.stat-label{font-size:12px;color:var(--tx3);margin-top:4px;letter-spacing:.05em;text-transform:uppercase}
+
+/* ── App Preview ── */
+#preview{padding:0 0 100px;position:relative}
+.preview-label{
+  text-align:center;margin-bottom:32px;
+  font-size:12px;color:var(--tx3);letter-spacing:.1em;text-transform:uppercase;
+}
+.preview-frame{
+  border:1px solid var(--bdr2);border-radius:var(--r3);
+  overflow:hidden;background:var(--surf);
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+}
+.frame-bar{
+  background:var(--surf2);padding:12px 16px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--bdr);
+}
+.frame-dot{width:10px;height:10px;border-radius:50%}
+.frame-url{
+  flex:1;background:var(--bg);border-radius:6px;
+  padding:5px 12px;font-size:12px;color:var(--tx3);
+  font-family:'JetBrains Mono',monospace;text-align:center;
+}
+.frame-body{display:flex;min-height:480px}
+.frame-sidebar{
+  width:200px;flex-shrink:0;background:var(--bg2);
+  border-right:1px solid var(--bdr);padding:16px 12px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.sb-logo{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:12px;
+  border-bottom:1px solid var(--bdr);
+}
+.sb-logo-box{width:22px;height:22px;background:var(--acc);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;}
+.sb-logo-box span{font-size:9px;font-weight:700;color:#0C0C0B}
+.sb-logo-name{font-size:12px;font-weight:600;color:var(--tx)}
+.sb-item{
+  padding:7px 10px;border-radius:7px;font-size:12px;color:var(--tx2);
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+}
+.sb-item.active{background:var(--acc-dim);color:var(--acc)}
+.sb-item:not(.active):hover{background:var(--surf);color:var(--tx)}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.frame-main{flex:1;padding:24px;overflow:hidden}
+.fm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.fm-title{font-size:18px;font-weight:600;color:var(--tx)}
+.fm-new-btn{
+  background:var(--acc);color:#0C0C0B;border:none;
+  padding:6px 14px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;
+}
+.task-list{display:flex;flex-direction:column;gap:8px}
+.task-row{
+  background:var(--surf);border:1px solid var(--bdr);
+  border-radius:var(--r);padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+}
+.task-status{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+}
+.task-title{font-size:12px;font-weight:500;color:var(--tx);flex:1}
+.task-meta{font-size:11px;color:var(--tx3)}
+.tag{
+  font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500;
+}
+.tag-high{background:rgba(224,92,92,.15);color:var(--red)}
+.tag-med{background:rgba(91,154,232,.15);color:var(--blu)}
+.tag-low{background:rgba(77,175,120,.15);color:var(--grn)}
+.tag-done{background:rgba(77,175,120,.15);color:var(--grn)}
+.tag-prog{background:rgba(91,154,232,.15);color:var(--blu)}
+.tag-pend{background:rgba(158,155,144,.15);color:var(--tx2)}
+
+/* ── Sections common ── */
+.section-eyebrow{
+  display:inline-block;font-size:11px;font-weight:600;color:var(--acc);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;
+}
+.section-title{font-size:clamp(32px,4vw,52px);color:var(--tx);margin-bottom:20px}
+.section-sub{font-size:17px;color:var(--tx2);max-width:560px;line-height:1.7;font-weight:300}
+
+/* ── Features grid ── */
+#features{background:var(--bg)}
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1px;background:var(--bdr);
+  border:1px solid var(--bdr);border-radius:var(--r2);overflow:hidden;
+  margin-top:64px;
+}
+.feature-card{
+  background:var(--bg);padding:36px 32px;transition:background .2s;
+}
+.feature-card:hover{background:var(--surf)}
+.feature-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;font-size:20px;
+}
+.fi-grn{background:rgba(77,175,120,.15)}
+.fi-blu{background:rgba(91,154,232,.15)}
+.fi-acc{background:var(--acc-dim)}
+.fi-red{background:rgba(224,92,92,.15)}
+.fi-pur{background:rgba(147,112,219,.15)}
+.fi-amb{background:rgba(210,140,70,.15)}
+.feature-title{font-size:17px;font-weight:600;color:var(--tx);margin-bottom:8px}
+.feature-desc{font-size:14px;color:var(--tx2);line-height:1.65}
+
+/* ── Stack section ── */
+#stack{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
+.stack-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;margin-top:64px;
+}
+.stack-card{
+  background:var(--surf);border:1px solid var(--bdr);
+  border-radius:var(--r2);padding:28px 24px;
+}
+.stack-name{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.stack-version{font-size:11px;background:var(--surf2);padding:2px 8px;border-radius:4px;color:var(--tx3);font-family:'JetBrains Mono',monospace}
+.stack-role{font-size:13px;color:var(--tx2);line-height:1.5}
+.stack-badge{
+  display:inline-block;margin-top:12px;font-size:10px;font-weight:600;
+  padding:3px 10px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;
+}
+.sb-front{background:rgba(91,154,232,.15);color:var(--blu)}
+.sb-back{background:var(--acc-dim);color:var(--acc)}
+.sb-rt{background:rgba(147,112,219,.15);color:#9370DB}
+.sb-sec{background:rgba(224,92,92,.15);color:var(--red)}
+
+/* ── Architecture ── */
+#arch{background:var(--bg)}
+.arch-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:64px;
+}
+@media(max-width:768px){.arch-layout{grid-template-columns:1fr}}
+.arch-diagram{
+  background:var(--surf);border:1px solid var(--bdr2);
+  border-radius:var(--r2);padding:32px;
+}
+.arch-node{
+  background:var(--surf2);border:1px solid var(--bdr);
+  border-radius:var(--r);padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;font-weight:500;color:var(--tx);
+}
+.arch-node-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+}
+.arch-arrow{
+  display:flex;align-items:center;justify-content:center;
+  padding:6px 0;color:var(--tx3);font-size:11px;letter-spacing:.05em;
+  gap:8px;
+}
+.arch-arrow::before,.arch-arrow::after{
+  content:'';flex:1;height:1px;background:var(--bdr2);
+}
+.arch-desc{display:flex;flex-direction:column;gap:24px}
+.arch-item{padding-left:20px;border-left:2px solid var(--bdr2)}
+.arch-item.active{border-left-color:var(--acc)}
+.arch-item-title{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.arch-item-text{font-size:13px;color:var(--tx2);line-height:1.6}
+
+/* ── Code sections ── */
+#code{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
+.code-tabs{display:flex;gap:0;margin-bottom:0;flex-wrap:wrap}
+.code-tab{
+  padding:10px 20px;font-size:13px;font-weight:500;
+  background:var(--surf);border:1px solid var(--bdr);
+  cursor:pointer;color:var(--tx2);transition:all .15s;
+  font-family:'DM Sans',sans-serif;border-bottom:none;
+  border-radius:var(--r) var(--r) 0 0;margin-right:4px;
+}
+.code-tab.active{background:var(--bg);color:var(--acc);border-bottom:1px solid var(--bg)}
+.code-block-wrap{
+  background:var(--bg);border:1px solid var(--bdr2);
+  border-radius:0 var(--r2) var(--r2) var(--r2);overflow:hidden;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;background:var(--surf);border-bottom:1px solid var(--bdr);
+}
+.code-filename{font-size:12px;color:var(--tx2);font-family:'JetBrains Mono',monospace}
+.code-lang{font-size:10px;color:var(--tx3);background:var(--surf2);padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace}
+.code-body{padding:24px;overflow-x:auto}
+pre{font-size:13px;line-height:1.8;color:var(--tx);white-space:pre}
+.code-comment{color:var(--tx3)}
+.code-keyword{color:var(--acc)}
+.code-string{color:#E8A87C}
+.code-fn{color:var(--blu)}
+.code-var{color:#9370DB}
+.code-num{color:#4DAF78}
+.code-section{margin-top:48px}
+.code-section:first-child{margin-top:0}
+.code-explain{
+  background:var(--acc-dim);border-left:3px solid var(--acc);
+  padding:16px 20px;border-radius:0 var(--r) var(--r) 0;
+  margin-top:0;
+}
+.code-explain p{font-size:13px;color:var(--tx);line-height:1.65}
+.code-explain strong{color:var(--acc)}
+.code-pair{display:grid;grid-template-columns:1fr;gap:0}
+
+/* ── How to use ── */
+#howto{background:var(--bg)}
+.steps{display:flex;flex-direction:column;gap:0;margin-top:64px;position:relative}
+.steps::before{
+  content:'';position:absolute;left:28px;top:56px;bottom:56px;
+  width:1px;background:var(--bdr2);
+}
+.step{display:flex;gap:28px;position:relative}
+.step+.step{margin-top:40px}
+.step-num{
+  width:56px;height:56px;flex-shrink:0;
+  border-radius:50%;border:1px solid var(--bdr2);
+  background:var(--surf);display:flex;align-items:center;justify-content:center;
+  font-family:'DM Serif Display',serif;font-size:20px;color:var(--acc);
+  position:relative;z-index:1;
+}
+.step-content{padding-top:12px;flex:1}
+.step-title{font-size:18px;font-weight:600;color:var(--tx);margin-bottom:8px}
+.step-desc{font-size:14px;color:var(--tx2);line-height:1.65;max-width:500px}
+.step-cmd{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surf);border:1px solid var(--bdr);
+  padding:8px 14px;border-radius:var(--r);margin-top:12px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);
+}
+
+/* ── Who is it for ── */
+#who{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
+.who-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;margin-top:64px;
+}
+.who-card{
+  background:var(--surf);border:1px solid var(--bdr);
+  border-radius:var(--r2);padding:32px 28px;
+  transition:border-color .2s;
+}
+.who-card:hover{border-color:var(--bdr2)}
+.who-avatar{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:20px;
+}
+.who-title{font-size:17px;font-weight:600;color:var(--tx);margin-bottom:8px}
+.who-desc{font-size:14px;color:var(--tx2);line-height:1.65}
+.who-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.who-tag{
+  font-size:11px;padding:4px 10px;border-radius:20px;
+  background:var(--surf2);color:var(--tx3);border:1px solid var(--bdr);
+}
+
+/* ── CTA final ── */
+#cta{
+  background:var(--bg);padding:120px 0;
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta-glow{
+  position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);
+  width:600px;height:300px;
+  background:radial-gradient(ellipse, rgba(200,240,78,.1) 0%, transparent 70%);
+  pointer-events:none;
+}
+.cta-title{font-size:clamp(36px,5vw,64px);color:var(--tx);margin-bottom:20px}
+.cta-sub{font-size:17px;color:var(--tx2);margin-bottom:48px;font-weight:300}
+.cta-info{
+  display:flex;align-items:center;justify-content:center;gap:32px;
+  margin-top:48px;flex-wrap:wrap;
+}
+.cta-info-item{font-size:13px;color:var(--tx3);display:flex;align-items:center;gap:6px}
+.cta-info-dot{width:5px;height:5px;border-radius:50%;background:var(--grn)}
+
+/* ── Footer ── */
+footer{
+  background:var(--bg2);border-top:1px solid var(--bdr);
+  padding:40px 0;
+}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:13px;color:var(--tx3)}
+.footer-tech{font-size:13px;color:var(--tx3)}
+.footer-tech a{color:var(--acc);text-decoration:none}
+.footer-tech a:hover{text-decoration:underline}
+
+/* ── Code panel visibility ── */
+.code-panel{display:none}
+.code-panel.active{display:block}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .wrap{padding:0 20px}
+  section{padding:72px 0}
+  .hero-stats{gap:28px}
+}
+@media(max-width:600px){
+  .frame-sidebar{display:none}
+  .frame-body{min-height:320px}
+}
+
+/* ── Scroll animation ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-box"><span>TF</span></div>
+      <span class="nav-brand">TaskFlow Corporate</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Funcionalidades</a></li>
+      <li><a href="#stack">Tecnologias</a></li>
+      <li><a href="#code">Como funciona</a></li>
+      <li><a href="#howto">Instalação</a></li>
+    </ul>
+    <a href="#howto" class="nav-cta">Começar agora</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Open Source · Rede Local · Sem Nuvem</span>
+      </div>
+      <h1 class="hero-title">Gestão de tarefas<br><em>para sua equipe,</em><br>no seu servidor.</h1>
+      <p class="hero-sub">
+        TaskFlow Corporate é um sistema completo de gerenciamento de tarefas em tempo real para equipes que trabalham no mesmo escritório ou rede local. Sem mensalidade, sem dados na nuvem.
+      </p>
+      <div class="hero-actions">
+        <a href="#howto" class="btn-primary">
+          ↓ Instalar gratuitamente
+        </a>
+        <a href="#features" class="btn-secondary">
+          Ver funcionalidades
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Dependências externas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Usuários simultâneos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Local & privado</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Comandos para subir</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP PREVIEW -->
+<section id="preview">
+  <div class="wrap reveal">
+    <p class="preview-label">Interface do sistema</p>
+    <div class="preview-frame">
+      <div class="frame-bar">
+        <div class="frame-dot" style="background:#E05C5C"></div>
+        <div class="frame-dot" style="background:#E0A84E"></div>
+        <div class="frame-dot" style="background:#4DAF78"></div>
+        <div class="frame-url">http://192.168.1.100:3000</div>
+      </div>
+      <div class="frame-body">
+        <div class="frame-sidebar">
+          <div class="sb-logo">
+            <div class="sb-logo-box"><span>TF</span></div>
+            <span class="sb-logo-name">TaskFlow</span>
+          </div>
+          <div class="sb-item active"><div class="sb-dot"></div> Dashboard</div>
+          <div class="sb-item"><div class="sb-dot"></div> Todas as tarefas</div>
+          <div class="sb-item"><div class="sb-dot"></div> Minhas tarefas</div>
+          <div class="sb-item"><div class="sb-dot"></div> Kanban Board</div>
+          <div class="sb-item"><div class="sb-dot"></div> Equipe</div>
+          <div style="flex:1"></div>
+          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:10px">
+            <div class="sb-item" style="font-size:11px">
+              <div style="width:22px;height:22px;border-radius:50%;background:#1A4E8A;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">AD</div>
+              Administrador
+            </div>
+          </div>
+        </div>
+        <div class="frame-main">
+          <div class="fm-header">
+            <span class="fm-title">Tarefas recentes</span>
+            <button class="fm-new-btn">+ Nova tarefa</button>
+          </div>
+          <div class="task-list">
+            <div class="task-row">
+              <div class="task-status" style="background:#5B9AE8"></div>
+              <span class="task-title">Redesign do dashboard de relatórios</span>
+              <span class="tag tag-med">Média</span>
+              <span class="tag tag-prog">Em progresso</span>
+            </div>
+            <div class="task-row">
+              <div class="task-status" style="background:#E05C5C"></div>
+              <span class="task-title">Migração do banco para PostgreSQL</span>
+              <span class="tag tag-high">Alta</span>
+              <span class="tag tag-pend">Pendente</span>
+            </div>
+            <div class="task-row">
+              <div class="task-status" style="background:#4DAF78"></div>
+              <span class="task-title">Documentar API de autenticação</span>
+              <span class="tag tag-low">Baixa</span>
+              <span class="tag tag-done">Concluída</span>
+            </div>
+            <div class="task-row">
+              <div class="task-status" style="background:#E05C5C"></div>
+              <span class="task-title">Análise de métricas Q1 2026</span>
+              <span class="tag tag-high">Alta</span>
+              <span class="tag tag-pend">Pendente</span>
+            </div>
+            <div class="task-row">
+              <div class="task-status" style="background:#5B9AE8"></div>
+              <span class="task-title">Setup do ambiente de staging</span>
+              <span class="tag tag-med">Média</span>
+              <span class="tag tag-prog">Em progresso</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Funcionalidades</span>
+      <h2 class="section-title">Tudo que sua equipe<br>precisa, sem o supérfluo.</h2>
+      <p class="section-sub">Desenvolvido pensando em pequenas e médias equipes que valorizam simplicidade, velocidade e privacidade de dados.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon fi-blu">⚡</div>
+        <div class="feature-title">Tempo real com Socket.io</div>
+        <div class="feature-desc">Alterações feitas por qualquer membro da equipe aparecem instantaneamente para todos os usuários conectados, sem precisar atualizar a página.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-grn">☑</div>
+        <div class="feature-title">Kanban com arrastar e soltar</div>
+        <div class="feature-desc">Board visual com colunas de Pendente, Em Progresso e Concluída. Arraste os cards entre as colunas e o status é atualizado para toda a equipe.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-acc">👥</div>
+        <div class="feature-title">Presença em tempo real</div>
+        <div class="feature-desc">Veja quem está online agora e qual tarefa cada colega está editando neste momento — indicador visual ao vivo na sidebar.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-pur">💬</div>
+        <div class="feature-title">Comentários com @menções</div>
+        <div class="feature-desc">Comente em tarefas e mencione colegas com @nome para notificá-los. Autocomplete integrado facilita encontrar os membros da equipe.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-red">🔒</div>
+        <div class="feature-title">Autenticação com bcrypt</div>
+        <div class="feature-desc">Login com email e senha. Senhas são armazenadas como hash bcrypt — nunca em texto puro. Tokens de sessão validam cada operação no servidor.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-amb">📋</div>
+        <div class="feature-title">Histórico completo</div>
+        <div class="feature-desc">Cada tarefa registra todas as ações realizadas: quem criou, quem iniciou, quem concluiu, quem comentou — com timestamps precisos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Tecnologias</span>
+      <h2 class="section-title">Stack simples,<br>escolhas deliberadas.</h2>
+      <p class="section-sub">Cada tecnologia foi escolhida por ter exatamente o que o sistema precisa — sem overhead, sem dependências desnecessárias.</p>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-card">
+        <div class="stack-name">Node.js <span class="stack-version">LTS</span></div>
+        <div class="stack-role">Servidor HTTP e WebSocket. Roda o <code style="font-size:12px;color:var(--acc)">server.js</code> e serve os arquivos estáticos para toda a rede local.</div>
+        <span class="stack-badge sb-back">Back-end</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-name">Express <span class="stack-version">4.18</span></div>
+        <div class="stack-role">Framework HTTP minimalista. Gerencia as rotas de API (<code style="font-size:12px;color:var(--acc)">/api/login</code>, <code style="font-size:12px;color:var(--acc)">/api/users</code>) e serve o <code style="font-size:12px;color:var(--acc)">index.html</code>.</div>
+        <span class="stack-badge sb-back">Back-end</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-name">Socket.io <span class="stack-version">4.7</span></div>
+        <div class="stack-role">Comunicação bidirecional em tempo real. Propaga criação e edição de tarefas, presença online e edições ativas para todos os clientes.</div>
+        <span class="stack-badge sb-rt">Tempo real</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-name">bcrypt <span class="stack-version">5.1</span></div>
+        <div class="stack-role">Hash seguro de senhas com salt aleatório. Custo computacional configurável torna ataques de força bruta impraticáveis.</div>
+        <span class="stack-badge sb-sec">Segurança</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-name">HTML + CSS + JS puro</div>
+        <div class="stack-role">Interface completa sem frameworks. Todo o front-end está em um único <code style="font-size:12px;color:var(--acc)">index.html</code> — sem build, sem bundler, sem dependências de cliente.</div>
+        <span class="stack-badge sb-front">Front-end</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-name">JSON no disco</div>
+        <div class="stack-role">Persistência via <code style="font-size:12px;color:var(--acc)">tasks.json</code> e <code style="font-size:12px;color:var(--acc)">users.json</code>. Zero configuração de banco de dados. Backup é copiar dois arquivos.</div>
+        <span class="stack-badge sb-back">Persistência</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="arch">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Arquitetura</span>
+      <h2 class="section-title">Um servidor,<br>toda a rede.</h2>
+      <p class="section-sub">Apenas um computador precisa ter o Node.js instalado. Os outros acessam pelo navegador, como qualquer site.</p>
+    </div>
+    <div class="arch-layout reveal">
+      <div class="arch-diagram">
+        <div style="font-size:11px;color:var(--tx3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px">Fluxo de dados</div>
+        <div class="arch-node">
+          <div class="arch-node-icon" style="background:rgba(200,240,78,.15)">💻</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--tx)">Computador Host</div>
+            <div style="font-size:11px;color:var(--tx3)">node server.js — porta 3000</div>
+          </div>
+        </div>
+        <div class="arch-arrow">Socket.io · HTTP</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="arch-node" style="flex-direction:column;align-items:flex-start;gap:6px">
+            <div class="arch-node-icon" style="background:rgba(91,154,232,.15)">🖥</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--tx)">PC A</div>
+              <div style="font-size:10px;color:var(--tx3)">192.168.x.x:3000</div>
+            </div>
+          </div>
+          <div class="arch-node" style="flex-direction:column;align-items:flex-start;gap:6px">
+            <div class="arch-node-icon" style="background:rgba(77,175,120,.15)">🖥</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--tx)">PC B</div>
+              <div style="font-size:10px;color:var(--tx3)">192.168.x.x:3000</div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-arrow">tasks.json · users.json</div>
+        <div class="arch-node">
+          <div class="arch-node-icon" style="background:rgba(147,112,219,.15)">💾</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--tx)">Disco local</div>
+            <div style="font-size:11px;color:var(--tx3)">Persistência em JSON</div>
+          </div>
+        </div>
+      </div>
+      <div class="arch-desc">
+        <div class="arch-item active">
+          <div class="arch-item-title">Login via HTTP</div>
+          <div class="arch-item-text">O cliente envia email + senha via <code style="font-size:12px;color:var(--acc)">POST /api/login</code>. O servidor valida com bcrypt e devolve um token de sessão.</div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-item-title">Conexão Socket.io</div>
+          <div class="arch-item-text">Com o token em mãos, o cliente emite o evento <code style="font-size:12px;color:var(--acc)">join</code>. O servidor valida o token antes de aceitar a conexão.</div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-item-title">Estado inicial</div>
+          <div class="arch-item-text">O servidor responde com <code style="font-size:12px;color:var(--acc)">init</code> — todas as tarefas, usuários, quem está online e quem está editando.</div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-item-title">Sincronização em tempo real</div>
+          <div class="arch-item-text">Qualquer alteração (nova tarefa, status, comentário) é emitida para todos os clientes conectados via Socket.io broadcast.</div>
+        </div>
+        <div class="arch-item">
+          <div class="arch-item-title">Persistência automática</div>
+          <div class="arch-item-text">Após cada alteração, o servidor grava os arquivos <code style="font-size:12px;color:var(--acc)">tasks.json</code> e <code style="font-size:12px;color:var(--acc)">users.json</code> — dados nunca se perdem.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE EXAMPLES -->
+<section id="code">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Como funciona</span>
+      <h2 class="section-title">O código por trás<br>de cada funcionalidade.</h2>
+      <p class="section-sub">Trechos reais do sistema explicados em detalhe — para quem quer entender ou contribuir.</p>
+    </div>
+
+    <div style="margin-top:64px" class="reveal">
+      <!-- TABS -->
+      <div class="code-tabs">
+        <button class="code-tab active" onclick="showTab('auth')">🔒 Autenticação</button>
+        <button class="code-tab" onclick="showTab('realtime')">⚡ Tempo real</button>
+        <button class="code-tab" onclick="showTab('persist')">💾 Persistência</button>
+        <button class="code-tab" onclick="showTab('session')">🎫 Sessões</button>
+      </div>
+
+      <!-- AUTH -->
+      <div class="code-panel active" id="panel-auth">
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span class="code-filename">server.js — rota POST /api/login</span>
+            <span class="code-lang">JavaScript · Node.js</span>
+          </div>
+          <div class="code-body">
+<pre><span class="code-comment">// Rota de login: recebe email + senha, valida e devolve token</span>
+<span class="code-var">app</span>.<span class="code-fn">post</span>(<span class="code-string">"/api/login"</span>, <span class="code-keyword">async</span> (req, res) => {
+  <span class="code-keyword">const</span> { email, password } = req.body;
+
+  <span class="code-comment">// 1. Busca o usuário pelo email no array em memória</span>
+  <span class="code-keyword">const</span> user = users.<span class="code-fn">find</span>(u =>
+    u.email.<span class="code-fn">toLowerCase</span>() === email.<span class="code-fn">trim</span>().<span class="code-fn">toLowerCase</span>()
+  );
+  <span class="code-keyword">if</span> (!user) <span class="code-keyword">return</span> res.<span class="code-fn">status</span>(<span class="code-num">401</span>).<span class="code-fn">json</span>({ error: <span class="code-string">"Email não encontrado"</span> });
+
+  <span class="code-comment">// 2. Compara a senha com o hash salvo — bcrypt.compare é assíncrono</span>
+  <span class="code-comment">//    e leva ~100ms intencionalmente para dificultar força bruta</span>
+  <span class="code-keyword">const</span> ok = <span class="code-keyword">await</span> bcrypt.<span class="code-fn">compare</span>(password, user.passwordHash);
+  <span class="code-keyword">if</span> (!ok) <span class="code-keyword">return</span> res.<span class="code-fn">status</span>(<span class="code-num">401</span>).<span class="code-fn">json</span>({ error: <span class="code-string">"Senha incorreta"</span> });
+
+  <span class="code-comment">// 3. Gera um token aleatório de 256 bits e salva na memória</span>
+  <span class="code-keyword">const</span> token = <span class="code-fn">createSession</span>(user.id);
+
+  <span class="code-comment">// 4. Devolve o token + dados públicos (sem o hash da senha)</span>
+  res.<span class="code-fn">json</span>({ ok: <span class="code-keyword">true</span>, token, user: <span class="code-fn">publicUser</span>(user) });
+});</pre>
+          </div>
+        </div>
+        <div class="code-explain" style="margin-top:0;border-radius:0 0 var(--r2) var(--r2)">
+          <p><strong>Por que bcrypt?</strong> Diferente de MD5 ou SHA-256, o bcrypt foi projetado para ser lento — o custo computacional (<code style="color:var(--acc)">BCRYPT_ROUNDS = 10</code>) garante ~100ms por verificação, tornando ataques de dicionário inviáveis. O salt aleatório embutido garante que dois usuários com a mesma senha tenham hashes diferentes. <strong>A senha original nunca é armazenada</strong> — apenas o hash.</p>
+        </div>
+      </div>
+
+      <!-- REALTIME -->
+      <div class="code-panel" id="panel-realtime">
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span class="code-filename">server.js — propagação de tarefas em tempo real</span>
+            <span class="code-lang">JavaScript · Socket.io</span>
+          </div>
+          <div class="code-body">
+<pre><span class="code-comment">// Quando um usuário cria uma tarefa, o servidor:</span>
+<span class="code-comment">// 1. Valida a sessão  2. Salva  3. Propaga para todos</span>
+socket.<span class="code-fn">on</span>(<span class="code-string">"task_create"</span>, (task) => {
+  <span class="code-comment">// Só aceita se o socket tiver sessão válida</span>
+  <span class="code-keyword">if</span> (!<span class="code-fn">authSocket</span>(socket.id)) <span class="code-keyword">return</span>;
+
+  tasks.<span class="code-fn">unshift</span>(task);  <span class="code-comment">// adiciona no topo da lista</span>
+  <span class="code-fn">saveTasks</span>();         <span class="code-comment">// persiste no disco imediatamente</span>
+
+  <span class="code-comment">// broadcast: envia para TODOS exceto o criador</span>
+  socket.broadcast.<span class="code-fn">emit</span>(<span class="code-string">"task_created"</span>, task);
+});
+
+<span class="code-comment">// No cliente (index.html), qualquer usuário recebe e atualiza a UI:</span>
+socket.<span class="code-fn">on</span>(<span class="code-string">"task_created"</span>, (task) => {
+  TASKS.<span class="code-fn">unshift</span>(task);     <span class="code-comment">// atualiza o array local</span>
+  <span class="code-fn">renderContent</span>();       <span class="code-comment">// re-renderiza a tela instantaneamente</span>
+  <span class="code-fn">pushNotif</span>(<span class="code-string">`Nova tarefa: ${task.title}`</span>, <span class="code-string">"+"</span>);
+});</pre>
+          </div>
+        </div>
+        <div class="code-explain" style="margin-top:0;border-radius:0 0 var(--r2) var(--r2)">
+          <p><strong>socket.broadcast.emit vs io.emit:</strong> <code style="color:var(--acc)">socket.broadcast.emit</code> envia para todos <em>exceto</em> o remetente — o criador já atualizou sua UI localmente. <code style="color:var(--acc)">io.emit</code> envia para <em>todos incluindo</em> o remetente — usado em atualizações de presença, onde todos precisam da lista completa. <strong>O resultado é latência zero</strong> na visualização para quem criou e sincronização automática para o restante da equipe.</p>
+        </div>
+      </div>
+
+      <!-- PERSIST -->
+      <div class="code-panel" id="panel-persist">
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span class="code-filename">server.js — carga e salvamento de dados em JSON</span>
+            <span class="code-lang">JavaScript · Node.js fs</span>
+          </div>
+          <div class="code-body">
+<pre><span class="code-keyword">const</span> TASKS_FILE = path.<span class="code-fn">join</span>(__dirname, <span class="code-string">"tasks.json"</span>);
+<span class="code-keyword">const</span> USERS_FILE = path.<span class="code-fn">join</span>(__dirname, <span class="code-string">"users.json"</span>);
+
+<span class="code-comment">// Carrega tarefas do disco na inicialização do servidor</span>
+<span class="code-keyword">function</span> <span class="code-fn">loadTasks</span>() {
+  <span class="code-keyword">try</span> {
+    <span class="code-keyword">if</span> (fs.<span class="code-fn">existsSync</span>(TASKS_FILE))
+      <span class="code-keyword">return</span> JSON.<span class="code-fn">parse</span>(fs.<span class="code-fn">readFileSync</span>(TASKS_FILE, <span class="code-string">"utf8"</span>));
+  } <span class="code-keyword">catch</span>(e) { console.<span class="code-fn">error</span>(<span class="code-string">"Erro ao carregar tasks.json:"</span>, e.message); }
+  <span class="code-keyword">return</span> []; <span class="code-comment">// retorna vazio se arquivo não existir</span>
+}
+
+<span class="code-comment">// Salva no disco após cada alteração — síncrono para garantir consistência</span>
+<span class="code-keyword">function</span> <span class="code-fn">saveTasks</span>() {
+  <span class="code-keyword">try</span> {
+    fs.<span class="code-fn">writeFileSync</span>(
+      TASKS_FILE,
+      JSON.<span class="code-fn">stringify</span>(tasks, <span class="code-keyword">null</span>, <span class="code-num">2</span>), <span class="code-comment">// indentado para legibilidade</span>
+      <span class="code-string">"utf8"</span>
+    );
+  } <span class="code-keyword">catch</span>(e) { console.<span class="code-fn">error</span>(<span class="code-string">"Erro ao salvar tasks.json:"</span>, e.message); }
+}
+
+<span class="code-comment">// Estado em memória — carregado uma vez, mantido sincronizado</span>
+<span class="code-keyword">let</span> tasks = <span class="code-fn">loadTasks</span>();
+<span class="code-keyword">let</span> users = <span class="code-fn">loadUsers</span>();</pre>
+          </div>
+        </div>
+        <div class="code-explain" style="margin-top:0;border-radius:0 0 var(--r2) var(--r2)">
+          <p><strong>Por que JSON em vez de banco de dados?</strong> Para equipes de até ~50 pessoas e centenas de tarefas, a diferença de performance é imperceptível. A vantagem é enorme: <strong>zero configuração</strong>, backup com dois arquivos, legibilidade humana, e sem servidor separado. O estado fica inteiramente em memória durante a execução — leitura é instantânea. A escrita síncrona (<code style="color:var(--acc)">writeFileSync</code>) garante que nenhuma alteração se perde se o servidor reiniciar.</p>
+        </div>
+      </div>
+
+      <!-- SESSION -->
+      <div class="code-panel" id="panel-session">
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span class="code-filename">server.js — sistema de tokens de sessão</span>
+            <span class="code-lang">JavaScript · crypto</span>
+          </div>
+          <div class="code-body">
+<pre><span class="code-comment">// Map em memória: token (hex 64 chars) → { userId }</span>
+<span class="code-keyword">const</span> sessions = <span class="code-keyword">new</span> <span class="code-fn">Map</span>();
+
+<span class="code-comment">// Cria sessão com token criptograficamente seguro</span>
+<span class="code-keyword">function</span> <span class="code-fn">createSession</span>(userId) {
+  <span class="code-comment">// crypto.randomBytes(32) = 256 bits de entropia — impossível de adivinhar</span>
+  <span class="code-keyword">const</span> token = crypto.<span class="code-fn">randomBytes</span>(<span class="code-num">32</span>).<span class="code-fn">toString</span>(<span class="code-string">"hex"</span>);
+  sessions.<span class="code-fn">set</span>(token, { userId });
+  <span class="code-keyword">return</span> token;
+}
+
+<span class="code-comment">// Valida token e retorna o usuário correspondente (ou null)</span>
+<span class="code-keyword">function</span> <span class="code-fn">getSessionUser</span>(token) {
+  <span class="code-keyword">if</span> (!token) <span class="code-keyword">return</span> <span class="code-keyword">null</span>;
+  <span class="code-keyword">const</span> sess = sessions.<span class="code-fn">get</span>(token);
+  <span class="code-keyword">if</span> (!sess) <span class="code-keyword">return</span> <span class="code-keyword">null</span>;
+  <span class="code-keyword">return</span> users.<span class="code-fn">find</span>(u => u.id === sess.userId) || <span class="code-keyword">null</span>;
+}
+
+<span class="code-comment">// O evento "join" do Socket.io valida o token ANTES de aceitar</span>
+socket.<span class="code-fn">on</span>(<span class="code-string">"join"</span>, (data) => {
+  <span class="code-keyword">const</span> sessionUser = <span class="code-fn">getSessionUser</span>(data.token);
+  <span class="code-keyword">if</span> (!sessionUser || sessionUser.id !== data.userId) {
+    socket.<span class="code-fn">emit</span>(<span class="code-string">"auth_error"</span>, { error: <span class="code-string">"Sessão inválida"</span> });
+    <span class="code-keyword">return</span>; <span class="code-comment">// rejeita a conexão</span>
+  }
+  <span class="code-comment">// ✓ Token válido — registra o socket e envia o estado inicial</span>
+  connectedUsers.<span class="code-fn">set</span>(socket.id, { ...data });
+  socket.<span class="code-fn">emit</span>(<span class="code-string">"init"</span>, { tasks, users: <span class="code-fn">publicUsers</span>(), ... });
+});</pre>
+          </div>
+        </div>
+        <div class="code-explain" style="margin-top:0;border-radius:0 0 var(--r2) var(--r2)">
+          <p><strong>Por que tokens em vez de apenas verificar o userId?</strong> Sem token, qualquer pessoa poderia abrir o console do navegador e emitir <code style="color:var(--acc)">socket.emit("join", {"{"} userId: "u1" {"}"})</code> se passando pelo admin. O token de 256 bits gerado com <code style="color:var(--acc)">crypto.randomBytes</code> é computacionalmente impossível de forjar — e é invalidado automaticamente quando o servidor reinicia ou o usuário faz logout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section id="howto">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Instalação</span>
+      <h2 class="section-title">Rodando em<br>dois comandos.</h2>
+      <p class="section-sub">Qualquer pessoa com Node.js consegue subir o servidor em menos de 2 minutos.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Instale o Node.js</div>
+          <div class="step-desc">Baixe e instale o Node.js LTS em <strong style="color:var(--acc)">nodejs.org</strong>. Apenas o computador que vai ser o servidor precisa do Node.js.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Navegue até a pasta do projeto</div>
+          <div class="step-desc">Abra o Prompt de Comando (Win+R → cmd) e navegue até onde extraiu os arquivos.</div>
+          <div class="step-cmd">cd C:\caminho\para\taskflow</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Instale as dependências</div>
+          <div class="step-desc">Baixa Express, Socket.io e bcrypt automaticamente. Só precisa fazer uma vez.</div>
+          <div class="step-cmd">npm install</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Inicie o servidor</div>
+          <div class="step-desc">O servidor sobe na porta 3000 e fica disponível para toda a rede local.</div>
+          <div class="step-cmd">node server.js</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Acesse e compartilhe</div>
+          <div class="step-desc">Abra <strong style="color:var(--acc)">http://localhost:3000</strong> no seu navegador. Para compartilhar com a equipe, descubra o IP com <code style="font-size:13px;color:var(--acc)">ipconfig</code> e envie o link <strong style="color:var(--acc)">http://SEU_IP:3000</strong> para os colegas. O login padrão do admin é <strong style="color:var(--acc)">admin@corp.com</strong> / <strong style="color:var(--acc)">admin123</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section id="who">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Para quem é</span>
+      <h2 class="section-title">Feito para equipes<br>que valorizam simplicidade.</h2>
+    </div>
+    <div class="who-grid reveal">
+      <div class="who-card">
+        <div class="who-avatar" style="background:rgba(91,154,232,.15)">🏢</div>
+        <div class="who-title">Pequenas empresas</div>
+        <div class="who-desc">Equipes de 2 a 50 pessoas que trabalham no mesmo escritório e querem coordenar tarefas sem pagar por ferramentas como Jira ou Asana.</div>
+        <div class="who-tags">
+          <span class="who-tag">Sem mensalidade</span>
+          <span class="who-tag">Dados internos</span>
+          <span class="who-tag">Fácil de usar</span>
+        </div>
+      </div>
+      <div class="who-card">
+        <div class="who-avatar" style="background:rgba(200,240,78,.12)">💡</div>
+        <div class="who-title">Estudantes de programação</div>
+        <div class="who-desc">Código bem comentado com Node.js, Socket.io, bcrypt e JavaScript puro — uma aplicação completa para estudar arquitetura cliente-servidor.</div>
+        <div class="who-tags">
+          <span class="who-tag">Código aberto</span>
+          <span class="who-tag">Bem comentado</span>
+          <span class="who-tag">Stack real</span>
+        </div>
+      </div>
+      <div class="who-card">
+        <div class="who-avatar" style="background:rgba(77,175,120,.15)">🔧</div>
+        <div class="who-title">Desenvolvedores</div>
+        <div class="who-desc">Base sólida para customizar: adicione novos campos, integre com ferramentas internas, troque JSON por banco de dados real quando precisar escalar.</div>
+        <div class="who-tags">
+          <span class="who-tag">Extensível</span>
+          <span class="who-tag">Sem framework</span>
+          <span class="who-tag">Fácil de modificar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="wrap reveal">
+    <h2 class="cta-title">Sua equipe merece<br>uma ferramenta <em style="color:var(--acc);font-family:'DM Serif Display',serif;font-style:italic">simples.</em></h2>
+    <p class="cta-sub">Gratuito, privado, sem cadastro, sem nuvem. Só você e sua equipe.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a href="#howto" class="btn-primary">↓ Instalar agora</a>
+      <a href="#code" class="btn-secondary">Ver o código</a>
+    </div>
+    <div class="cta-info">
+      <div class="cta-info-item"><div class="cta-info-dot"></div> 100% gratuito</div>
+      <div class="cta-info-item"><div class="cta-info-dot"></div> Código aberto</div>
+      <div class="cta-info-item"><div class="cta-info-dot"></div> Seus dados ficam com você</div>
+      <div class="cta-info-item"><div class="cta-info-dot"></div> Sem cadastro externo</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 TaskFlow Corporate — Projeto open source</div>
+    <div class="footer-tech">
+      Feito com <a href="https://nodejs.org" target="_blank">Node.js</a>,
+      <a href="https://socket.io" target="_blank">Socket.io</a>,
+      <a href="https://expressjs.com" target="_blank">Express</a> e
+      <a href="https://www.npmjs.com/package/bcrypt" target="_blank">bcrypt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Code tab switcher
+function showTab(id) {
+  document.querySelectorAll('.code-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Staggered reveal for grid children
+document.querySelectorAll('.features-grid .feature-card, .stack-grid .stack-card, .who-grid .who-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 60) + 'ms';
+});
+</script>
+</body>
+</html>
